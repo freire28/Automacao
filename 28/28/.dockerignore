@@ -1,0 +1,7 @@
+.git
+*.md
+*.pdf
+homeassistant
+deploy
+.dockerignore
+.gitignore

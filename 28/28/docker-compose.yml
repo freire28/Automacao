@@ -1,0 +1,8 @@
+services:
+  painel:
+    build: .
+    image: plaza-lazer:latest
+    container_name: plaza-lazer
+    ports:
+      - "80:80"
+    restart: unless-stopped

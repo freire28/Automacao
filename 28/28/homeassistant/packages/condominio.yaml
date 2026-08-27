@@ -1,0 +1,266 @@
+# Pacote Plaza Residence — pavimento de lazer (layout AI001)
+
+input_select:
+  plaza_modo:
+    name: Modo lazer Plaza
+    options:
+      - Aberto
+      - Encerrado
+      - Evento
+    initial: Aberto
+    icon: mdi:office-building
+
+light:
+  - platform: group
+    name: Luzes internas Plaza
+    entities:
+      - light.luz_spa
+      - light.luz_banhos_piscina
+      - light.luz_hall_piscina
+      - light.luz_lounge
+      - light.luz_sports_bar
+      - light.luz_brinquedoteca
+      - light.luz_game
+      - light.luz_gourmet
+      - light.luz_cozinha_apoio
+      - light.luz_fitness
+  - platform: group
+    name: Luzes externas Plaza
+    entities:
+      - light.luz_piscina
+      - light.luz_piscina_agua
+      - light.luz_solario
+      - light.luz_varanda_bar
+      - light.luz_quadra
+      - light.luz_playground
+      - light.luz_varanda_gourmet
+      - light.luz_wellness
+      - light.luz_piscina_priv
+  - platform: group
+    name: Luzes Plaza Lazer
+    entities:
+      - light.luz_piscina
+      - light.luz_piscina_agua
+      - light.luz_solario
+      - light.luz_spa
+      - light.luz_banhos_piscina
+      - light.luz_hall_piscina
+      - light.luz_lounge
+      - light.luz_sports_bar
+      - light.luz_varanda_bar
+      - light.luz_brinquedoteca
+      - light.luz_game
+      - light.luz_quadra
+      - light.luz_playground
+      - light.luz_gourmet
+      - light.luz_cozinha_apoio
+      - light.luz_varanda_gourmet
+      - light.luz_fitness
+      - light.luz_wellness
+      - light.luz_piscina_priv
+
+group:
+  plaza_piscina:
+    name: Piscina
+    entities:
+      - light.luz_piscina
+      - light.luz_piscina_agua
+      - binary_sensor.presenca_piscina
+  plaza_spa:
+    name: SPA
+    entities:
+      - light.luz_spa
+  plaza_sports_bar:
+    name: Sports Bar
+    entities:
+      - light.luz_sports_bar
+      - climate.ac_sports_bar
+      - media_player.tv_sports_bar
+      - binary_sensor.presenca_bar
+  plaza_kids:
+    name: Brinquedoteca e Game
+    entities:
+      - light.luz_brinquedoteca
+      - climate.ac_brinquedoteca
+      - light.luz_game
+      - climate.ac_game
+      - media_player.tv_game
+  plaza_gourmet:
+    name: Gourmet
+    entities:
+      - light.luz_gourmet
+      - climate.ac_gourmet
+      - media_player.tv_gourmet
+      - light.luz_cozinha_apoio
+      - fan.coifa
+      - switch.maq_gelo
+  plaza_fitness:
+    name: Fitness
+    entities:
+      - light.luz_fitness
+      - climate.ac_fitness
+      - binary_sensor.presenca_fitness
+
+scene:
+  - name: Plaza Aberto
+    icon: mdi:door-open
+    entities:
+      input_select.plaza_modo: Aberto
+      light.luz_hall_piscina: true
+      light.luz_lounge: true
+      light.luz_solario: true
+      light.luz_fitness: true
+      light.luz_brinquedoteca: true
+      climate.ac_fitness:
+        state: heat_cool
+        temperature: 23
+      climate.ac_brinquedoteca:
+        state: heat_cool
+        temperature: 24
+  - name: Plaza Piscina
+    icon: mdi:pool
+    entities:
+      light.luz_solario: true
+      light.luz_spa: true
+      light.luz_banhos_piscina: true
+      light.luz_hall_piscina: true
+      light.luz_lounge: true
+  - name: Plaza Piscina noite
+    icon: mdi:weather-night
+    entities:
+      light.luz_piscina: true
+      light.luz_piscina_agua: true
+      light.luz_solario: true
+      light.luz_lounge: true
+      light.luz_hall_piscina: true
+      light.luz_spa: true
+  - name: Plaza Sports Bar
+    icon: mdi:television-classic
+    entities:
+      input_select.plaza_modo: Evento
+      light.luz_sports_bar: true
+      light.luz_varanda_bar: true
+      light.luz_hall_piscina: true
+      media_player.tv_sports_bar: on
+      climate.ac_sports_bar:
+        state: heat_cool
+        temperature: 22
+  - name: Plaza Kids
+    icon: mdi:teddy-bear
+    entities:
+      light.luz_brinquedoteca: true
+      light.luz_game: true
+      light.luz_playground: true
+      media_player.tv_game: on
+      climate.ac_brinquedoteca:
+        state: heat_cool
+        temperature: 24
+      climate.ac_game:
+        state: heat_cool
+        temperature: 23
+  - name: Plaza Quadra
+    icon: mdi:basketball
+    entities:
+      light.luz_quadra: true
+      light.luz_playground: true
+  - name: Plaza Gourmet
+    icon: mdi:grill
+    entities:
+      input_select.plaza_modo: Evento
+      light.luz_gourmet: true
+      light.luz_cozinha_apoio: true
+      light.luz_varanda_gourmet: true
+      media_player.tv_gourmet: on
+      fan.coifa: on
+      switch.maq_gelo: true
+      climate.ac_gourmet:
+        state: heat_cool
+        temperature: 23
+  - name: Plaza Treino
+    icon: mdi:dumbbell
+    entities:
+      light.luz_fitness: true
+      climate.ac_fitness:
+        state: heat_cool
+        temperature: 22
+  - name: Plaza Wellness
+    icon: mdi:hot-tub
+    entities:
+      input_select.plaza_modo: Evento
+      light.luz_spa: true
+      light.luz_wellness: true
+      switch.lareira: true
+      light.luz_piscina_priv: true
+  - name: Plaza Encerrar
+    icon: mdi:weather-night
+    entities:
+      input_select.plaza_modo: Encerrado
+      light.luzes_plaza_lazer: false
+      switch.maq_gelo: false
+      switch.lareira: false
+      switch.irrigacao_horta: false
+      climate.ac_sports_bar: "off"
+      climate.ac_brinquedoteca: "off"
+      climate.ac_game: "off"
+      climate.ac_gourmet: "off"
+      climate.ac_fitness: "off"
+
+automation:
+  - id: plaza_encerrar_22h
+    alias: Plaza lazer encerra às 22h
+    trigger:
+      - platform: time
+        at: "22:00:00"
+    condition:
+      - condition: state
+        entity_id: input_select.plaza_modo
+        state: Aberto
+    action:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.plaza_encerrar
+
+  - id: plaza_piscina_por_do_sol
+    alias: Luz da piscina após o pôr do sol
+    trigger:
+      - platform: sun
+        event: sunset
+    condition:
+      - condition: state
+        entity_id: input_select.plaza_modo
+        state: Aberto
+    action:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.plaza_piscina_noite
+
+  - id: plaza_quadra_23h
+    alias: Apaga quadra e playground às 23h
+    trigger:
+      - platform: time
+        at: "23:00:00"
+    action:
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.luz_quadra
+            - light.luz_playground
+
+  - id: plaza_horta_manha
+    alias: Irriga a horta às 6h
+    trigger:
+      - platform: time
+        at: "06:00:00"
+    condition:
+      - condition: state
+        entity_id: input_select.plaza_modo
+        state: Aberto
+    action:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.irrigacao_horta
+      - delay:
+          minutes: 15
+      - action: switch.turn_off
+        target:
+          entity_id: switch.irrigacao_horta

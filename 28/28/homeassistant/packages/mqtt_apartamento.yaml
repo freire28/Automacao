@@ -1,0 +1,241 @@
+# MQTT — Ed. Plaza Residence, unidade Tipo 01
+mqtt:
+  light:
+    - name: "Luz suíte master"
+      unique_id: t01_luz_master
+      object_id: t01_luz_master
+      command_topic: "plaza/tipo01/suite_master/luz/set"
+      state_topic: "plaza/tipo01/suite_master/luz"
+    - name: "Cabeceira master"
+      unique_id: t01_luz_master_cabeceira
+      object_id: t01_luz_master_cabeceira
+      command_topic: "plaza/tipo01/suite_master/cabeceira/set"
+      state_topic: "plaza/tipo01/suite_master/cabeceira"
+    - name: "Luz banho master"
+      unique_id: t01_luz_banho_master
+      object_id: t01_luz_banho_master
+      command_topic: "plaza/tipo01/banho_master/luz/set"
+      state_topic: "plaza/tipo01/banho_master/luz"
+    - name: "Luz suíte 1"
+      unique_id: t01_luz_suite1
+      object_id: t01_luz_suite1
+      command_topic: "plaza/tipo01/suite1/luz/set"
+      state_topic: "plaza/tipo01/suite1/luz"
+    - name: "Luz banho 1"
+      unique_id: t01_luz_banho1
+      object_id: t01_luz_banho1
+      command_topic: "plaza/tipo01/banho1/luz/set"
+      state_topic: "plaza/tipo01/banho1/luz"
+    - name: "Luz suíte 2"
+      unique_id: t01_luz_suite2
+      object_id: t01_luz_suite2
+      command_topic: "plaza/tipo01/suite2/luz/set"
+      state_topic: "plaza/tipo01/suite2/luz"
+    - name: "Luz banho 2"
+      unique_id: t01_luz_banho2
+      object_id: t01_luz_banho2
+      command_topic: "plaza/tipo01/banho2/luz/set"
+      state_topic: "plaza/tipo01/banho2/luz"
+    - name: "Luz hall"
+      unique_id: t01_luz_hall
+      object_id: t01_luz_hall
+      command_topic: "plaza/tipo01/hall/luz/set"
+      state_topic: "plaza/tipo01/hall/luz"
+    - name: "Luz lavabo"
+      unique_id: t01_luz_lavabo
+      object_id: t01_luz_lavabo
+      command_topic: "plaza/tipo01/lavabo/luz/set"
+      state_topic: "plaza/tipo01/lavabo/luz"
+    - name: "Luz living"
+      unique_id: t01_luz_living
+      object_id: t01_luz_living
+      command_topic: "plaza/tipo01/living/luz/set"
+      state_topic: "plaza/tipo01/living/luz"
+    - name: "LED TV living"
+      unique_id: t01_led_tv
+      object_id: t01_led_tv
+      command_topic: "plaza/tipo01/living/led/set"
+      state_topic: "plaza/tipo01/living/led"
+    - name: "Pendentes jantar"
+      unique_id: t01_luz_jantar
+      object_id: t01_luz_jantar
+      command_topic: "plaza/tipo01/jantar/luz/set"
+      state_topic: "plaza/tipo01/jantar/luz"
+    - name: "Luz cozinha"
+      unique_id: t01_luz_cozinha
+      object_id: t01_luz_cozinha
+      command_topic: "plaza/tipo01/cozinha/luz/set"
+      state_topic: "plaza/tipo01/cozinha/luz"
+    - name: "Luz bancada"
+      unique_id: t01_luz_bancada
+      object_id: t01_luz_bancada
+      command_topic: "plaza/tipo01/cozinha/bancada/set"
+      state_topic: "plaza/tipo01/cozinha/bancada"
+    - name: "Luz sacada gourmet"
+      unique_id: t01_luz_sacada
+      object_id: t01_luz_sacada
+      command_topic: "plaza/tipo01/sacada/luz/set"
+      state_topic: "plaza/tipo01/sacada/luz"
+    - name: "Luz lavanderia"
+      unique_id: t01_luz_lavanderia
+      object_id: t01_luz_lavanderia
+      command_topic: "plaza/tipo01/lavanderia/luz/set"
+      state_topic: "plaza/tipo01/lavanderia/luz"
+    - name: "Luz área técnica"
+      unique_id: t01_luz_tecnica
+      object_id: t01_luz_tecnica
+      command_topic: "plaza/tipo01/tecnica/luz/set"
+      state_topic: "plaza/tipo01/tecnica/luz"
+
+  climate:
+    - name: "Split master"
+      unique_id: t01_ac_master
+      object_id: t01_ac_master
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/tipo01/suite_master/ac/temp"
+      temperature_command_topic: "plaza/tipo01/suite_master/ac/temp/set"
+      mode_command_topic: "plaza/tipo01/suite_master/ac/mode/set"
+      mode_state_topic: "plaza/tipo01/suite_master/ac/mode"
+    - name: "Split suíte 1"
+      unique_id: t01_ac_suite1
+      object_id: t01_ac_suite1
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/tipo01/suite1/ac/temp"
+      temperature_command_topic: "plaza/tipo01/suite1/ac/temp/set"
+      mode_command_topic: "plaza/tipo01/suite1/ac/mode/set"
+      mode_state_topic: "plaza/tipo01/suite1/ac/mode"
+    - name: "Split suíte 2"
+      unique_id: t01_ac_suite2
+      object_id: t01_ac_suite2
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/tipo01/suite2/ac/temp"
+      temperature_command_topic: "plaza/tipo01/suite2/ac/temp/set"
+      mode_command_topic: "plaza/tipo01/suite2/ac/mode/set"
+      mode_state_topic: "plaza/tipo01/suite2/ac/mode"
+    - name: "Split living"
+      unique_id: t01_ac_living
+      object_id: t01_ac_living
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/tipo01/living/ac/temp"
+      temperature_command_topic: "plaza/tipo01/living/ac/temp/set"
+      mode_command_topic: "plaza/tipo01/living/ac/mode/set"
+      mode_state_topic: "plaza/tipo01/living/ac/mode"
+
+  media_player:
+    - name: "TV living 65"
+      unique_id: t01_tv_living
+      object_id: t01_tv_living
+      command_topic: "plaza/tipo01/living/tv/set"
+      state_topic: "plaza/tipo01/living/tv"
+    - name: "TV master 52"
+      unique_id: t01_tv_master
+      object_id: t01_tv_master
+      command_topic: "plaza/tipo01/suite_master/tv/set"
+      state_topic: "plaza/tipo01/suite_master/tv"
+    - name: "TV suíte 2 32"
+      unique_id: t01_tv_suite2
+      object_id: t01_tv_suite2
+      command_topic: "plaza/tipo01/suite2/tv/set"
+      state_topic: "plaza/tipo01/suite2/tv"
+
+  cover:
+    - name: "Cortina master"
+      unique_id: t01_cortina_master
+      object_id: t01_cortina_master
+      command_topic: "plaza/tipo01/suite_master/cortina/set"
+      state_topic: "plaza/tipo01/suite_master/cortina"
+    - name: "Cortina suíte 1"
+      unique_id: t01_cortina_suite1
+      object_id: t01_cortina_suite1
+      command_topic: "plaza/tipo01/suite1/cortina/set"
+      state_topic: "plaza/tipo01/suite1/cortina"
+    - name: "Cortina suíte 2"
+      unique_id: t01_cortina_suite2
+      object_id: t01_cortina_suite2
+      command_topic: "plaza/tipo01/suite2/cortina/set"
+      state_topic: "plaza/tipo01/suite2/cortina"
+    - name: "Cortina living"
+      unique_id: t01_cortina_living
+      object_id: t01_cortina_living
+      command_topic: "plaza/tipo01/living/cortina/set"
+      state_topic: "plaza/tipo01/living/cortina"
+
+  fan:
+    - name: "Coifa"
+      unique_id: t01_coifa
+      object_id: t01_coifa
+      command_topic: "plaza/tipo01/cozinha/coifa/set"
+      state_topic: "plaza/tipo01/cozinha/coifa"
+      payload_on: "ON"
+      payload_off: "OFF"
+
+  switch:
+    - name: "Cervejeira"
+      unique_id: t01_cervejeira
+      object_id: t01_cervejeira
+      command_topic: "plaza/tipo01/sacada/cervejeira/set"
+      state_topic: "plaza/tipo01/sacada/cervejeira"
+    - name: "Aquecedor"
+      unique_id: t01_aquecedor
+      object_id: t01_aquecedor
+      command_topic: "plaza/tipo01/tecnica/aquecedor/set"
+      state_topic: "plaza/tipo01/tecnica/aquecedor"
+
+  binary_sensor:
+    - name: "Presença master"
+      unique_id: t01_presenca_master
+      object_id: t01_presenca_master
+      state_topic: "plaza/tipo01/suite_master/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença suíte 1"
+      unique_id: t01_presenca_suite1
+      object_id: t01_presenca_suite1
+      state_topic: "plaza/tipo01/suite1/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença suíte 2"
+      unique_id: t01_presenca_suite2
+      object_id: t01_presenca_suite2
+      state_topic: "plaza/tipo01/suite2/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença living"
+      unique_id: t01_presenca_living
+      object_id: t01_presenca_living
+      state_topic: "plaza/tipo01/living/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença cozinha"
+      unique_id: t01_presenca_cozinha
+      object_id: t01_presenca_cozinha
+      state_topic: "plaza/tipo01/cozinha/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Porta de entrada"
+      unique_id: t01_porta_entrada
+      object_id: t01_porta_entrada
+      state_topic: "plaza/tipo01/hall/porta"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: door
+    - name: "Vazamento lavanderia"
+      unique_id: t01_vazamento
+      object_id: t01_vazamento
+      state_topic: "plaza/tipo01/lavanderia/vazamento"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: moisture

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101214" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Automação — Plaza Residence</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div id="brand-mark" class="mark condo">PR</div>
+          <div>
+            <h1 id="brand-title">Plaza Residence</h1>
+            <p id="brand-sub">Pavimento de lazer · Apucarana / PR</p>
+          </div>
+        </div>
+        <nav id="places" class="places" aria-label="Projeto"></nav>
+        <div class="topbar-status">
+          <div id="chips" class="status-row"></div>
+          <div class="chip clock-chip"><b id="clock"></b></div>
+        </div>
+      </header>
+
+      <main class="layout" data-tab="planta">
+        <aside class="panel panel-scenes" data-pane="cenas">
+          <div class="panel-head">
+            <h2>Cenas</h2>
+            <div class="head-actions">
+              <button id="restore-scenes" class="text-btn" type="button">Padrão</button>
+            </div>
+          </div>
+          <div id="scenes" class="scenes"></div>
+          <h2>Ambientes</h2>
+          <div id="rooms" class="rooms"></div>
+        </aside>
+
+        <section class="panel floor" data-pane="planta" aria-label="Planta">
+          <h2>Planta</h2>
+          <p class="floor-hint">Toque um ambiente para abrir os controles. Arraste para mover a planta.</p>
+          <div id="floor"></div>
+        </section>
+
+        <aside class="panel side" data-pane="controles">
+          <h2>Controles</h2>
+          <div id="detail"></div>
+          <h2>Resumo</h2>
+          <div id="stats" class="stats"></div>
+          <h2>Eventos</h2>
+          <ul id="log" class="log"></ul>
+          <div class="toolbar">
+            <button id="reset" class="ghost" type="button">Restaurar simulador</button>
+          </div>
+        </aside>
+      </main>
+      <nav class="mobile-nav" aria-label="Seções do painel">
+        <button type="button" class="mobile-nav-btn" data-tab="cenas">Cenas</button>
+        <button type="button" class="mobile-nav-btn active" data-tab="planta" aria-current="page">Planta</button>
+        <button type="button" class="mobile-nav-btn" data-tab="controles">Controles</button>
+      </nav>
+    </div>
+    <div id="scene-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-labelledby="scene-editor-title">
+        <div class="modal-top">
+          <h3 id="scene-editor-title">Editar cena</h3>
+          <button id="scene-cancel" class="text-btn" type="button">Fechar</button>
+        </div>
+        <div class="modal-form">
+          <label>Nome
+            <input id="scene-name" type="text" maxlength="40" />
+          </label>
+          <label>Descrição
+            <input id="scene-hint" type="text" maxlength="80" />
+          </label>
+          <label>Modo
+            <select id="scene-mode"></select>
+          </label>
+        </div>
+        <p class="modal-help">Marque o que a cena deve alterar. O restante permanece como está.</p>
+        <div id="scene-devices" class="scene-devices"></div>
+        <div class="modal-actions">
+          <button id="scene-from-state" class="ghost" type="button">Usar estado atual</button>
+          <button id="scene-delete" class="ghost danger" type="button">Excluir</button>
+          <button id="scene-save" class="primary" type="button">Criar cena</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="js/ui.js"></script>
+  </body>
+</html>

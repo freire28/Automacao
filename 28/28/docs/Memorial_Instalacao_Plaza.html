@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Memorial de Instalação — Automação Plaza Residence</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm 20mm; }
+    :root {
+      --ink: #1a1f24;
+      --muted: #4b5560;
+      --line: #c9d0d6;
+      --teal: #2f6f6b;
+      --gold: #b07a32;
+      --bg: #f4f6f7;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: var(--ink);
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+    h1, h2, h3 { color: var(--teal); page-break-after: avoid; }
+    h1 { font-size: 22pt; margin: 0 0 8px; }
+    h2 { font-size: 15pt; border-bottom: 2px solid var(--teal); padding-bottom: 4px; margin-top: 28px; }
+    h3 { font-size: 12.5pt; margin-top: 18px; }
+    p, li { orphans: 3; widows: 3; }
+    .cover {
+      min-height: 240mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 9pt;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .meta { color: var(--muted); font-size: 10.5pt; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 9.5pt; page-break-inside: auto; }
+    th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+    th { background: var(--teal); color: #fff; text-align: left; }
+    tr { page-break-inside: avoid; }
+    .note {
+      background: var(--bg);
+      border-left: 4px solid var(--gold);
+      padding: 8px 12px;
+      margin: 12px 0;
+      font-size: 10pt;
+    }
+    .warn {
+      background: #f8ecec;
+      border-left: 4px solid #b33;
+      padding: 8px 12px;
+      margin: 12px 0;
+    }
+    ol.steps > li { margin-bottom: 6px; }
+    .footer-note { color: var(--muted); font-size: 9pt; margin-top: 24px; }
+    .toc a { color: var(--ink); text-decoration: none; }
+    .toc td { border: 0; padding: 3px 0; }
+    code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="badge">TDM · Automação predial</div>
+      <h1>Memorial de instalação<br>dos equipamentos de automação</h1>
+      <p class="meta">
+        Edifício Plaza Residence<br>
+        R. Benjamin Braga Filho, 230 — Centro, Apucarana / PR<br>
+        Cliente: DR Engenharia · Layout: Archi.Lab AI001
+      </p>
+      <p><b>Escopo:</b> Apartamento Tipo 01 e Áreas comuns (pavimento de lazer).</p>
+      <p><b>Documentos de base:</b></p>
+      <ul>
+        <li>290PLRTPO AI001 Det. Layout Mob. Tipo 01 Final 01 c.pdf</li>
+        <li>290PLRLAZ AI001 Det. Layout Mob. c.pdf</li>
+        <li>Planilha Equipamentos_Plaza_Residence.xls</li>
+        <li>Painel e pacotes Home Assistant deste repositório</li>
+      </ul>
+    </div>
+    <div class="meta">
+      Revisão A · 23/08/2026<br>
+      Este documento descreve a ordem de obra, a instalação física e a comissionamento.
+      O unifilar elétrico prevalece sobre este memorial em caso de divergência de circuito.
+    </div>
+  </section>
+
+  <h2>1. Objeto e premissas</h2>
+  <p>Instalar a automação de duas frentes no mesmo empreendimento, com um único supervisor (Home Assistant + MQTT) e dois painéis no dashboard: <b>Áreas comuns</b> e <b>Apartamento</b>.</p>
+  <table>
+    <tr><th>Frente</th><th>Onde</th><th>O que entra</th></tr>
+    <tr><td>Apartamento Tipo 01</td><td>Unidade-tipo (e demais iguais a ela)</td><td>Luzes, splits, TVs, cortinas, presença, porta, vazamento, coifa, cervejeira, aquecedor</td></tr>
+    <tr><td>Áreas comuns</td><td>Pavimento de lazer</td><td>Luzes internas e externas, ACs, TVs, presença, coifa, gelo, lareira, irrigação</td></tr>
+  </table>
+  <div class="warn">
+    <b>Segurança.</b> Serviço em baixa tensão somente com eletricista habilitado, NBR 5410, quadro desenergizado e identificado. Área molhada (piscina, solário, sacada) exige IP adequado, DR e circuito dedicado conforme o projeto elétrico. Não execute trabalho ao vivo.
+  </div>
+
+  <h2>2. Sequência da obra</h2>
+  <ol class="steps">
+    <li>Conferir unifilar, quadros (QM unidade e QM lazer) e a planilha de equipamentos.</li>
+    <li>Passar eletrodutos e caixas de passagem deixados na obra (antes do fechamento de forro, se ainda der).</li>
+    <li>Montar o quadro de automação (trilhos DIN, fonte, bornes, contatores).</li>
+    <li>Instalar relés de iluminação e de carga, depois sensores, depois IR/TV/cortina.</li>
+    <li>Subir Home Assistant, Mosquitto e copiar os pacotes <code>homeassistant/packages/</code>.</li>
+    <li>Parear tópicos MQTT e validar cada ponto no painel.</li>
+    <li>Aplicar cenas e fazer o checklist de aceite (seção 9).</li>
+  </ol>
+  <div class="note">Instale primeiro a <b>central e a rede</b>, depois um ambiente-piloto (hall + living no apto, ou hall da piscina nas áreas comuns). Só então replique o padrão.</div>
+
+  <h2>3. Infraestrutura comum</h2>
+  <h3>3.1 Central</h3>
+  <ol class="steps">
+    <li>Fixar mini PC ou Raspberry Pi com Home Assistant OS em local seco, ventilado, próximo ao rack/switch.</li>
+    <li>Alimentar por nobreak. Ligar à rede do condomínio (VLAN de automação, se existir).</li>
+    <li>Instalar o add-on Mosquitto. Criar usuário MQTT só para os dispositivos.</li>
+    <li>Copiar <code>configuration.yaml</code> e a pasta <code>packages/</code> para <code>/config</code> do HA. Reiniciar e validar entidades.</li>
+  </ol>
+  <h3>3.2 Rede</h3>
+  <ul>
+    <li>SSID dedicado ou VLAN para automação (2,4 GHz para relés Wi-Fi).</li>
+    <li>Zigbee: coordenador USB no HA, longe de USB 3.0 e do roteador; sensores e relés na mesma rede Zigbee.</li>
+    <li>Reservar IP da central. Tablets da portaria e da unidade apontam para o dashboard (porta 5030 no Linux ou o endereço do HA).</li>
+  </ul>
+  <h3>3.3 Quadro de automação</h3>
+  <ol class="steps">
+    <li>Instalar quadro metálico com porta, junto ao QM correspondente (unidade ou lazer).</li>
+    <li>Trilho DIN: DPS, disjuntores dos circuitos de comando, fonte 12/24 V, relés/contatores, bornes fase/neutro/retorno.</li>
+    <li>Identificar cada borne com o mesmo ID do painel (<code>luz_living</code>, <code>luz_quadra</code>, etc.).</li>
+    <li>Neutro e terra contínuos; retornos de carga só depois do relé/contator.</li>
+    <li>Cargas acima de ~10 A (quadra, aquecedor, máquina de gelo, perímetro da piscina): relé de comando + contator, nunca o relé seco sozinho se a corrente ultrapassar o fabricante.</li>
+  </ol>
+
+  <h2>4. Como instalar cada tipo de equipamento</h2>
+  <h3>4.1 Relé ou dimmer de iluminação</h3>
+  <ol class="steps">
+    <li>Desligar o disjuntor do circuito no QM. Confirmar ausência de tensão.</li>
+    <li>Abrir a caixa 4x2 do interruptor ou o quadro de automação (relé centralizado).</li>
+    <li>Identificar fase, neutro e retorno da lâmpada. O relé entra em série no retorno (ou no fase, conforme o modelo).</li>
+    <li>Se o interruptor físico permanecer, usar modelo que aceita interruptor auxiliar (entrada SW) para não perder o acionamento local.</li>
+    <li>Fixar o módulo, religar, associar à rede Wi-Fi/Zigbee e gravar o tópico MQTT da planilha.</li>
+    <li>Provar: comando no HA e no interruptor local, se houver.</li>
+  </ol>
+  <p>Áreas externas e molhadas: módulo em caixa estanque IP65 ou relé no quadro seco, só a carga lá fora.</p>
+
+  <h3>4.2 Relé de equipamento (coifa, cervejeira, aquecedor, gelo, lareira)</h3>
+  <ol class="steps">
+    <li>Interromper a tomada ou o circuito de força da carga no QM.</li>
+    <li>Instalar o relé no quadro ou em caixa atrás da tomada, com bitola e disjuntor do unifilar.</li>
+    <li>Cervejeira e máquina de gelo: relé na fase da tomada, sem cortar o aterramento.</li>
+    <li>Coifa: relé no circuito da coifa, não no cooktop de alta potência, salvo se o elétrico unificar.</li>
+    <li>Lareira: só a interface prevista pelo fabricante (nunca improvisar no queimador).</li>
+    <li>Irrigação: válvula 24 V no coletor da horta; relé comuta a fonte 24 V, não a 127/220 V na válvula.</li>
+  </ol>
+
+  <h3>4.3 Controle de split / ar-condicionado</h3>
+  <ol class="steps">
+    <li>Posicionar o emissor IR de frente para a janela do split, sem obstáculo, a 1–3 m.</li>
+    <li>Alimentar o gateway (USB, 5 V ou PoE, conforme o modelo).</li>
+    <li>Aprender os códigos (liga, desliga, temperatura, modo) ou usar a integração nativa da marca.</li>
+    <li>No HA, criar a entidade <code>climate</code> com o unique_id do pacote (apto: <code>t01_ac_*</code>; lazer: <code>ac_*</code>).</li>
+    <li>Conferir setpoint 18–30 °C e desligamento nas cenas Ausente / Encerrar.</li>
+  </ol>
+
+  <h3>4.4 TV</h3>
+  <ol class="steps">
+    <li>Preferir HDMI-CEC, app da marca ou integração de smart TV na mesma rede.</li>
+    <li>Se só IR: emissor colado na janela do sensor da TV, cabo até o gateway.</li>
+    <li>Living 65", master 52", suíte 2 32", Sports Bar / Gourmet / Game / piscina privativa conforme a planta.</li>
+  </ol>
+
+  <h3>4.5 Motor de cortina</h3>
+  <ol class="steps">
+    <li>O trilho/cortineiro já está previsto na planta (living e suítes). Fixar o motor no lado de comando definido em obra.</li>
+    <li>Alimentação 220 V do motor pelo QM; módulo de automação no comando (abrir/parar/fechar).</li>
+    <li>Regular fins de curso. Testar cena Boa noite (fecha) e Bom dia (abre).</li>
+  </ol>
+
+  <h3>4.6 Sensores</h3>
+  <table>
+    <tr><th>Sensor</th><th>Onde colocar</th><th>Instalação</th></tr>
+    <tr><td>Presença PIR / mmWave</td><td>Canto alto, 2,1–2,4 m, vendo a área de circulação</td><td>Evitar AC soprando direto e janela de sol pleno no PIR</td></tr>
+    <tr><td>Porta (magnético)</td><td>Folha e batente da porta de entrada do apto</td><td>Alinhar ímã e reed; folga &lt; 10 mm</td></tr>
+    <tr><td>Vazamento</td><td>Piso da lavanderia, junto à máquina / ralo</td><td>Não encostar em metal vivo; teste com pano úmido</td></tr>
+    <tr><td>Presença externa</td><td>Deck da piscina, hall, playground se previsto</td><td>IP65, altura ~2,2 m, fora do jato d’água</td></tr>
+  </table>
+
+  <h3>4.7 Fita LED do living</h3>
+  <ol class="steps">
+    <li>Colar a fita no nicho/painel da TV 65" (perfil de alumínio se houver).</li>
+    <li>Fonte 12/24 V dimensionada fora do nicho (ventilada).</li>
+    <li>Controlador Wi-Fi/Zigbee entre a fonte e a fita. Entidade <code>led_tv</code> / <code>t01_led_tv</code>.</li>
+  </ol>
+
+  <h2>5. Instalação no Apartamento Tipo 01</h2>
+  <p>Ordem sugerida na unidade: quadro → hall → living/jantar/cozinha → suítes → serviço.</p>
+  <table>
+    <tr><th>Ambiente</th><th>O que instalar</th><th>Como / onde</th></tr>
+    <tr><td>Quadro da unidade</td><td>Quadro DIN, fonte, relés dos circuitos da unidade</td><td>Junto ao QM do apto. Identificar bornes com os IDs <code>t01_*</code></td></tr>
+    <tr><td>Hall</td><td>Relé da luz; sensor de porta</td><td>Relé no interruptor do hall ou no quadro. Magnético na porta de entrada</td></tr>
+    <tr><td>Lavabo</td><td>Relé da luz</td><td>Caixa 4x2 do lavabo</td></tr>
+    <tr><td>Living</td><td>Relé/dimmer geral; LED TV; IR do split; TV 65"; motor da cortina; presença</td><td>Presença no living, sem ver só o corredor. IR apontando ao split</td></tr>
+    <tr><td>Jantar</td><td>Dimmer dos pendentes</td><td>Circuito dos pendentes da mesa 198×122</td></tr>
+    <tr><td>Cozinha</td><td>Relé geral, bancada, coifa, presença</td><td>Vale para integrada e opção II (cozinha fechada)</td></tr>
+    <tr><td>Sacada gourmet</td><td>Relé da luz (IP se externo); relé da cervejeira</td><td>Tomada da cervejeira da planta</td></tr>
+    <tr><td>Suíte master</td><td>Teto, cabeceira, split, TV 52", cortina, presença</td><td>Cabeceira no circuito das arandelas; cortineiro da planta</td></tr>
+    <tr><td>Banho master / 1 / 2</td><td>Relé da luz</td><td>Um relé por banho</td></tr>
+    <tr><td>Suíte 1</td><td>Teto, split, cortina, presença</td><td></td></tr>
+    <tr><td>Suíte 2</td><td>Teto, split, TV 32", cortina, presença</td><td></td></tr>
+    <tr><td>Lavanderia</td><td>Relé da luz; sensor de vazamento no piso</td><td>Perto da máquina 60×64</td></tr>
+    <tr><td>Área técnica</td><td>Relé da luz; relé/contator do aquecedor</td><td>Aquecedor previsto na planta</td></tr>
+    <tr><td>Painel</td><td>Tablet 10"</td><td>Parede do hall ou living, 1,40–1,50 m, rede Wi-Fi da unidade</td></tr>
+  </table>
+  <p><b>Tópicos MQTT (unidade):</b> prefixo <code>plaza/tipo01/&lt;ambiente&gt;/...</code> conforme <code>mqtt_apartamento.yaml</code>.</p>
+  <p><b>Cenas para validar no fim:</b> Bom dia, Jantar, Filme, Boa noite, Ausente, Cheguei.</p>
+
+  <h2>6. Instalação nas Áreas comuns</h2>
+  <p>Ordem sugerida: quadro do lazer → circulação (hall, lounge) → internos secos (bar, kids, gourmet, fitness) → externos (piscina, quadra, playground, varandas).</p>
+  <table>
+    <tr><th>Ambiente</th><th>O que instalar</th><th>Como / onde</th></tr>
+    <tr><td>Quadro do lazer</td><td>Quadro DIN, contatores das cargas altas, fonte, bornes</td><td>Junto ao QM do pavimento de lazer</td></tr>
+    <tr><td>Piscina</td><td>Relé/contator perímetro; driver/relé subaquática; presença IP65</td><td>Comando no quadro seco. Nunca módulo comum dentro da casa de máquinas molhada sem IP</td></tr>
+    <tr><td>Solário / playground / varandas</td><td>Relé IP65 ou comando no quadro</td><td>Luminárias externas existentes</td></tr>
+    <tr><td>SPA e banhos da piscina</td><td>Relé de luz</td><td>Circuitos internos</td></tr>
+    <tr><td>Hall da piscina</td><td>Relé + presença</td><td>Ambiente-piloto das áreas comuns</td></tr>
+    <tr><td>Lounge</td><td>Relé/dimmer</td><td></td></tr>
+    <tr><td>Sports Bar + varanda</td><td>Luz, AC, TV 42", presença; luz da varanda</td><td>IR do AC e da TV atrás do painel</td></tr>
+    <tr><td>Brinquedoteca / Game Space</td><td>Luz, AC; TV 58" no game</td><td></td></tr>
+    <tr><td>Quadra</td><td>Contator dos refletores + relé de comando</td><td>Carga ~400 W ou mais — conferir unifilar</td></tr>
+    <tr><td>Gourmet + cozinha de apoio + varanda</td><td>Luz, AC, TV 42", presença; coifa; máquina de gelo; luz da varanda</td><td>Gelo em circuito de força próprio</td></tr>
+    <tr><td>Fitness</td><td>Luz, AC, presença</td><td></td></tr>
+    <tr><td>Wellness</td><td>Luz; interface da lareira; válvula 24 V da horta</td><td>Irrigação no coletor, não na ponta da mangueira</td></tr>
+    <tr><td>Piscina privativa</td><td>Luz; TV 42"</td><td></td></tr>
+    <tr><td>Portaria</td><td>Tablet 10–15"</td><td>Acessar o dashboard, seletor Áreas comuns</td></tr>
+  </table>
+  <p><b>Tópicos MQTT (lazer):</b> prefixo <code>plaza/lazer/&lt;ambiente&gt;/...</code> conforme <code>mqtt_condominio.yaml</code>.</p>
+  <p><b>Cenas para validar:</b> Aberto, Piscina, Piscina à noite, Sports Bar, Kids, Quadra, Gourmet, Treino, Wellness, Encerrar.</p>
+
+  <h2>7. Parametrização no Home Assistant</h2>
+  <ol class="steps">
+    <li>Copiar <code>homeassistant/packages/apartamento.yaml</code>, <code>mqtt_apartamento.yaml</code>, <code>condominio.yaml</code> e <code>mqtt_condominio.yaml</code>.</li>
+    <li>Em cada dispositivo, o tópico <code>command</code> / <code>state</code> deve bater com o firmware (Tasmota, Shelly, Zigbee2MQTT).</li>
+    <li>Trocar o código do alarme da unidade em <code>apartamento.yaml</code> (padrão de projeto: alterar antes de entregar).</li>
+    <li>No dashboard web: botão <b>Projeto</b> → Áreas comuns ou Apartamento. Criar cenas extras se o síndico/morador pedir.</li>
+    <li>Publicar o painel no Linux na porta 5030, sem substituir o nginx que já atende a porta 80.</li>
+  </ol>
+
+  <h2>8. Testes por ponto</h2>
+  <table>
+    <tr><th>Teste</th><th>Apto</th><th>Áreas comuns</th></tr>
+    <tr><td>Cada luz liga/desliga no painel e no interruptor</td><td>Sim</td><td>Sim</td></tr>
+    <tr><td>Split muda temperatura e desliga</td><td>4 splits</td><td>5 ACs</td></tr>
+    <tr><td>TV liga/desliga</td><td>3 TVs</td><td>4 TVs</td></tr>
+    <tr><td>Cortina abre/fecha e para no fim de curso</td><td>4 motores</td><td>—</td></tr>
+    <tr><td>Presença acende a luz prevista</td><td>Living após o pôr do sol</td><td>Conferir entidades</td></tr>
+    <tr><td>Porta acende o hall (modo Em casa)</td><td>Sim</td><td>—</td></tr>
+    <tr><td>Vazamento gera aviso</td><td>Lavanderia</td><td>—</td></tr>
+    <tr><td>Cena Encerrar / Ausente apaga cargas</td><td>Ausente</td><td>Encerrar 22 h</td></tr>
+    <tr><td>Quadra e playground apagam às 23 h</td><td>—</td><td>Sim</td></tr>
+    <tr><td>Irrigação 6 h / 15 min</td><td>—</td><td>Horta Wellness</td></tr>
+  </table>
+
+  <h2>9. Checklist de aceite</h2>
+  <table>
+    <tr><th>✓</th><th>Item</th></tr>
+    <tr><td></td><td>Quadros identificados, DPS e DR conforme o elétrico</td></tr>
+    <tr><td></td><td>Todos os pontos da planilha respondem no HA</td></tr>
+    <tr><td></td><td>Cenas de fábrica do apto e do lazer aplicadas sem erro</td></tr>
+    <tr><td></td><td>Tablet da unidade e da portaria abrem o dashboard</td></tr>
+    <tr><td></td><td>Backup do HA feito e senha MQTT/alarme alterados</td></tr>
+    <tr><td></td><td>As-built: foto do quadro + lista ID × disjuntor preenchida no unifilar</td></tr>
+    <tr><td></td><td>Treinamento rápido: trocar projeto, aplicar cena, criar cena</td></tr>
+  </table>
+
+  <h2>10. Referência rápida de IDs</h2>
+  <p>Use os mesmos nomes da planilha e do painel na fita do quadro.</p>
+  <table>
+    <tr><th>Projeto</th><th>Exemplos de ID</th><th>Arquivo MQTT</th></tr>
+    <tr><td>Apartamento</td><td>t01_luz_living, t01_ac_master, t01_vazamento</td><td>mqtt_apartamento.yaml</td></tr>
+    <tr><td>Áreas comuns</td><td>luz_piscina, ac_gourmet, maq_gelo</td><td>mqtt_condominio.yaml</td></tr>
+  </table>
+
+  <p class="footer-note">
+    Plaza Residence · Memorial de instalação de automação · Revisão A · 23/08/2026<br>
+    Quantidades da planilha são por unidade-tipo e por pavimento de lazer. Multiplicar o apto pelo número de unidades iguais ao Tipo 01.
+  </p>
+</body>
+</html>

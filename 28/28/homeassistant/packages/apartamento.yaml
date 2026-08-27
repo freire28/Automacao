@@ -1,0 +1,206 @@
+# Pacote Plaza Residence — unidade Tipo 01 (layout AI001)
+
+input_select:
+  apto_modo:
+    name: Modo Tipo 01
+    options:
+      - Em casa
+      - Dormindo
+      - Ausente
+    initial: Em casa
+    icon: mdi:home
+
+alarm_control_panel:
+  - platform: manual
+    name: Alarme Tipo 01
+    code: "1234"
+    arming_time: 10
+    delay_time: 20
+    trigger_time: 240
+
+light:
+  - platform: group
+    name: Luzes Tipo 01
+    entities:
+      - light.t01_luz_master
+      - light.t01_luz_master_cabeceira
+      - light.t01_luz_banho_master
+      - light.t01_luz_suite1
+      - light.t01_luz_banho1
+      - light.t01_luz_suite2
+      - light.t01_luz_banho2
+      - light.t01_luz_hall
+      - light.t01_luz_lavabo
+      - light.t01_luz_living
+      - light.t01_led_tv
+      - light.t01_luz_jantar
+      - light.t01_luz_cozinha
+      - light.t01_luz_bancada
+      - light.t01_luz_sacada
+      - light.t01_luz_lavanderia
+      - light.t01_luz_tecnica
+
+scene:
+  - name: Tipo01 Bom dia
+    icon: mdi:weather-sunset-up
+    entities:
+      input_select.apto_modo: Em casa
+      alarm_control_panel.alarme_tipo_01: disarmed
+      light.t01_luz_living: true
+      light.t01_luz_cozinha: true
+      light.t01_luz_bancada: true
+      light.t01_luz_hall: true
+      light.t01_luz_sacada: true
+      cover.t01_cortina_living: open
+      cover.t01_cortina_master: open
+      climate.t01_ac_living:
+        state: heat_cool
+        temperature: 24
+  - name: Tipo01 Jantar
+    icon: mdi:silverware-fork-knife
+    entities:
+      light.t01_luz_jantar: true
+      light.t01_luz_cozinha: true
+      light.t01_luz_bancada: true
+      light.t01_luz_sacada: true
+      light.t01_luz_living: false
+      climate.t01_ac_living:
+        state: heat_cool
+        temperature: 23
+  - name: Tipo01 Filme
+    icon: mdi:television
+    entities:
+      light.t01_luz_living: false
+      light.t01_led_tv: true
+      light.t01_luz_jantar: false
+      media_player.t01_tv_living: on
+      cover.t01_cortina_living: closed
+      climate.t01_ac_living:
+        state: heat_cool
+        temperature: 22
+  - name: Tipo01 Boa noite
+    icon: mdi:weather-night
+    entities:
+      input_select.apto_modo: Dormindo
+      alarm_control_panel.alarme_tipo_01: armed_night
+      light.luzes_tipo_01: false
+      light.t01_luz_master_cabeceira: true
+      cover.t01_cortina_living: closed
+      cover.t01_cortina_master: closed
+      climate.t01_ac_master:
+        state: heat_cool
+        temperature: 23
+      climate.t01_ac_living: "off"
+  - name: Tipo01 Ausente
+    icon: mdi:exit-run
+    entities:
+      input_select.apto_modo: Ausente
+      alarm_control_panel.alarme_tipo_01: armed_away
+      light.luzes_tipo_01: false
+      climate.t01_ac_master: "off"
+      climate.t01_ac_suite1: "off"
+      climate.t01_ac_suite2: "off"
+      climate.t01_ac_living: "off"
+  - name: Tipo01 Cheguei
+    icon: mdi:home-import-outline
+    entities:
+      input_select.apto_modo: Em casa
+      alarm_control_panel.alarme_tipo_01: disarmed
+      light.t01_luz_hall: true
+      light.t01_luz_living: true
+      light.t01_luz_cozinha: true
+      climate.t01_ac_living:
+        state: heat_cool
+        temperature: 24
+
+automation:
+  - id: tipo01_luz_hall_porta
+    alias: Hall acende ao abrir a porta
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.t01_porta_entrada
+        to: "on"
+    condition:
+      - condition: state
+        entity_id: input_select.apto_modo
+        state: Em casa
+    action:
+      - action: light.turn_on
+        target:
+          entity_id: light.t01_luz_hall
+
+  - id: tipo01_luz_presenca_living
+    alias: Living acende com presença após o pôr do sol
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.t01_presenca_living
+        to: "on"
+    condition:
+      - condition: sun
+        after: sunset
+      - condition: state
+        entity_id: input_select.apto_modo
+        state: Em casa
+    action:
+      - action: light.turn_on
+        target:
+          entity_id: light.t01_luz_living
+
+  - id: tipo01_apaga_sem_presenca
+    alias: Living e cozinha apagam sem presença
+    trigger:
+      - platform: state
+        entity_id:
+          - binary_sensor.t01_presenca_living
+          - binary_sensor.t01_presenca_cozinha
+        to: "off"
+        for:
+          minutes: 10
+    action:
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.t01_luz_living
+            - light.t01_luz_cozinha
+            - light.t01_luz_bancada
+
+  - id: tipo01_vazamento
+    alias: Alerta de vazamento na lavanderia
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.t01_vazamento
+        to: "on"
+    action:
+      - action: persistent_notification.create
+        data:
+          title: Vazamento
+          message: Sensor de vazamento na lavanderia do Tipo 01.
+
+  - id: tipo01_boa_noite_horario
+    alias: Boa noite às 23h
+    trigger:
+      - platform: time
+        at: "23:00:00"
+    condition:
+      - condition: state
+        entity_id: input_select.apto_modo
+        state: Em casa
+    action:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.tipo01_boa_noite
+
+  - id: tipo01_eco_ausente
+    alias: Desliga ACs no modo ausente
+    trigger:
+      - platform: state
+        entity_id: input_select.apto_modo
+        to: Ausente
+    action:
+      - action: climate.turn_off
+        target:
+          entity_id:
+            - climate.t01_ac_master
+            - climate.t01_ac_suite1
+            - climate.t01_ac_suite2
+            - climate.t01_ac_living

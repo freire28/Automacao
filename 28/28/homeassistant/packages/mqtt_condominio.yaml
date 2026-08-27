@@ -1,0 +1,235 @@
+# MQTT — Ed. Plaza Residence, pavimento de lazer (layout AI001)
+mqtt:
+  light:
+    - name: "Luz perímetro piscina"
+      unique_id: luz_piscina
+      object_id: luz_piscina
+      command_topic: "plaza/lazer/piscina/luz/set"
+      state_topic: "plaza/lazer/piscina/luz"
+    - name: "Luz subaquática"
+      unique_id: luz_piscina_agua
+      object_id: luz_piscina_agua
+      command_topic: "plaza/lazer/piscina/luz_agua/set"
+      state_topic: "plaza/lazer/piscina/luz_agua"
+    - name: "Luz solário"
+      unique_id: luz_solario
+      object_id: luz_solario
+      command_topic: "plaza/lazer/solario/luz/set"
+      state_topic: "plaza/lazer/solario/luz"
+    - name: "Luz SPA"
+      unique_id: luz_spa
+      object_id: luz_spa
+      command_topic: "plaza/lazer/spa/luz/set"
+      state_topic: "plaza/lazer/spa/luz"
+    - name: "Luz banhos da piscina"
+      unique_id: luz_banhos_piscina
+      object_id: luz_banhos_piscina
+      command_topic: "plaza/lazer/banhos_piscina/luz/set"
+      state_topic: "plaza/lazer/banhos_piscina/luz"
+    - name: "Luz hall da piscina"
+      unique_id: luz_hall_piscina
+      object_id: luz_hall_piscina
+      command_topic: "plaza/lazer/hall_piscina/luz/set"
+      state_topic: "plaza/lazer/hall_piscina/luz"
+    - name: "Luz lounge da piscina"
+      unique_id: luz_lounge
+      object_id: luz_lounge
+      command_topic: "plaza/lazer/lounge/luz/set"
+      state_topic: "plaza/lazer/lounge/luz"
+    - name: "Luz Sports Bar"
+      unique_id: luz_sports_bar
+      object_id: luz_sports_bar
+      command_topic: "plaza/lazer/sports_bar/luz/set"
+      state_topic: "plaza/lazer/sports_bar/luz"
+    - name: "Luz varanda Sports Bar"
+      unique_id: luz_varanda_bar
+      object_id: luz_varanda_bar
+      command_topic: "plaza/lazer/varanda_bar/luz/set"
+      state_topic: "plaza/lazer/varanda_bar/luz"
+    - name: "Luz brinquedoteca"
+      unique_id: luz_brinquedoteca
+      object_id: luz_brinquedoteca
+      command_topic: "plaza/lazer/brinquedoteca/luz/set"
+      state_topic: "plaza/lazer/brinquedoteca/luz"
+    - name: "Luz Game Space"
+      unique_id: luz_game
+      object_id: luz_game
+      command_topic: "plaza/lazer/game_space/luz/set"
+      state_topic: "plaza/lazer/game_space/luz"
+    - name: "Luz quadra"
+      unique_id: luz_quadra
+      object_id: luz_quadra
+      command_topic: "plaza/lazer/quadra/luz/set"
+      state_topic: "plaza/lazer/quadra/luz"
+    - name: "Luz playground"
+      unique_id: luz_playground
+      object_id: luz_playground
+      command_topic: "plaza/lazer/playground/luz/set"
+      state_topic: "plaza/lazer/playground/luz"
+    - name: "Luz gourmet"
+      unique_id: luz_gourmet
+      object_id: luz_gourmet
+      command_topic: "plaza/lazer/gourmet/luz/set"
+      state_topic: "plaza/lazer/gourmet/luz"
+    - name: "Luz cozinha de apoio"
+      unique_id: luz_cozinha_apoio
+      object_id: luz_cozinha_apoio
+      command_topic: "plaza/lazer/cozinha_apoio/luz/set"
+      state_topic: "plaza/lazer/cozinha_apoio/luz"
+    - name: "Luz varanda gourmet"
+      unique_id: luz_varanda_gourmet
+      object_id: luz_varanda_gourmet
+      command_topic: "plaza/lazer/varanda_gourmet/luz/set"
+      state_topic: "plaza/lazer/varanda_gourmet/luz"
+    - name: "Luz fitness"
+      unique_id: luz_fitness
+      object_id: luz_fitness
+      command_topic: "plaza/lazer/fitness/luz/set"
+      state_topic: "plaza/lazer/fitness/luz"
+    - name: "Luz Wellness"
+      unique_id: luz_wellness
+      object_id: luz_wellness
+      command_topic: "plaza/lazer/wellness/luz/set"
+      state_topic: "plaza/lazer/wellness/luz"
+    - name: "Luz piscina privativa"
+      unique_id: luz_piscina_priv
+      object_id: luz_piscina_priv
+      command_topic: "plaza/lazer/piscina_privativa/luz/set"
+      state_topic: "plaza/lazer/piscina_privativa/luz"
+
+  climate:
+    - name: "AC Sports Bar"
+      unique_id: ac_sports_bar
+      object_id: ac_sports_bar
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/lazer/sports_bar/ac/temp"
+      temperature_command_topic: "plaza/lazer/sports_bar/ac/temp/set"
+      mode_command_topic: "plaza/lazer/sports_bar/ac/mode/set"
+      mode_state_topic: "plaza/lazer/sports_bar/ac/mode"
+    - name: "AC brinquedoteca"
+      unique_id: ac_brinquedoteca
+      object_id: ac_brinquedoteca
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/lazer/brinquedoteca/ac/temp"
+      temperature_command_topic: "plaza/lazer/brinquedoteca/ac/temp/set"
+      mode_command_topic: "plaza/lazer/brinquedoteca/ac/mode/set"
+      mode_state_topic: "plaza/lazer/brinquedoteca/ac/mode"
+    - name: "AC Game Space"
+      unique_id: ac_game
+      object_id: ac_game
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/lazer/game_space/ac/temp"
+      temperature_command_topic: "plaza/lazer/game_space/ac/temp/set"
+      mode_command_topic: "plaza/lazer/game_space/ac/mode/set"
+      mode_state_topic: "plaza/lazer/game_space/ac/mode"
+    - name: "AC gourmet"
+      unique_id: ac_gourmet
+      object_id: ac_gourmet
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/lazer/gourmet/ac/temp"
+      temperature_command_topic: "plaza/lazer/gourmet/ac/temp/set"
+      mode_command_topic: "plaza/lazer/gourmet/ac/mode/set"
+      mode_state_topic: "plaza/lazer/gourmet/ac/mode"
+    - name: "AC fitness"
+      unique_id: ac_fitness
+      object_id: ac_fitness
+      modes: ["off", "cool", "heat", "heat_cool"]
+      min_temp: 18
+      max_temp: 30
+      current_temperature_topic: "plaza/lazer/fitness/ac/temp"
+      temperature_command_topic: "plaza/lazer/fitness/ac/temp/set"
+      mode_command_topic: "plaza/lazer/fitness/ac/mode/set"
+      mode_state_topic: "plaza/lazer/fitness/ac/mode"
+
+  media_player:
+    - name: "TV Sports Bar 42"
+      unique_id: tv_sports_bar
+      object_id: tv_sports_bar
+      command_topic: "plaza/lazer/sports_bar/tv/set"
+      state_topic: "plaza/lazer/sports_bar/tv"
+    - name: "TV Game Space 58"
+      unique_id: tv_game
+      object_id: tv_game
+      command_topic: "plaza/lazer/game_space/tv/set"
+      state_topic: "plaza/lazer/game_space/tv"
+    - name: "TV gourmet 42"
+      unique_id: tv_gourmet
+      object_id: tv_gourmet
+      command_topic: "plaza/lazer/gourmet/tv/set"
+      state_topic: "plaza/lazer/gourmet/tv"
+    - name: "TV piscina privativa 42"
+      unique_id: tv_piscina_priv
+      object_id: tv_piscina_priv
+      command_topic: "plaza/lazer/piscina_privativa/tv/set"
+      state_topic: "plaza/lazer/piscina_privativa/tv"
+
+  switch:
+    - name: "Máquina de gelo"
+      unique_id: maq_gelo
+      object_id: maq_gelo
+      command_topic: "plaza/lazer/cozinha_apoio/gelo/set"
+      state_topic: "plaza/lazer/cozinha_apoio/gelo"
+    - name: "Lareira Wellness"
+      unique_id: lareira
+      object_id: lareira
+      command_topic: "plaza/lazer/wellness/lareira/set"
+      state_topic: "plaza/lazer/wellness/lareira"
+    - name: "Irrigação da horta"
+      unique_id: irrigacao_horta
+      object_id: irrigacao_horta
+      command_topic: "plaza/lazer/wellness/horta/set"
+      state_topic: "plaza/lazer/wellness/horta"
+
+  fan:
+    - name: "Coifa cozinha de apoio"
+      unique_id: coifa
+      object_id: coifa
+      command_topic: "plaza/lazer/cozinha_apoio/coifa/set"
+      state_topic: "plaza/lazer/cozinha_apoio/coifa"
+      payload_on: "ON"
+      payload_off: "OFF"
+
+  binary_sensor:
+    - name: "Presença piscina"
+      unique_id: presenca_piscina
+      object_id: presenca_piscina
+      state_topic: "plaza/lazer/piscina/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença hall da piscina"
+      unique_id: presenca_hall
+      object_id: presenca_hall
+      state_topic: "plaza/lazer/hall_piscina/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença Sports Bar"
+      unique_id: presenca_bar
+      object_id: presenca_bar
+      state_topic: "plaza/lazer/sports_bar/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença gourmet"
+      unique_id: presenca_gourmet
+      object_id: presenca_gourmet
+      state_topic: "plaza/lazer/gourmet/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+    - name: "Presença fitness"
+      unique_id: presenca_fitness
+      object_id: presenca_fitness
+      state_topic: "plaza/lazer/fitness/presenca"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
